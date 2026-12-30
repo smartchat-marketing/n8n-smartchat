@@ -1,0 +1,61 @@
+{
+	"name": "n8n-nodes-smartchat",
+	"version": "1.0.0",
+	"description": "n8n nodes for SmartChat: WhatsApp marketing with contacts, messages, newsletters, automations and webhooks (SmartChat API v1).",
+	"license": "MIT",
+	"homepage": "https://docs.smartchat.marketing",
+	"keywords": [
+		"n8n-community-node-package",
+		"smartchat",
+		"whatsapp"
+	],
+	"author": {
+		"name": "SmartChat",
+		"email": "support@smartchat.marketing"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/smartchat-marketing/n8n-smartchat.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"generate": "node scripts/generate.mjs",
+		"generate:check": "node scripts/generate.mjs --check",
+		"test": "npm run build && node --test test/*.test.js"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SmartChatApi.credentials.js",
+			"dist/credentials/SmartChatOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/SmartChat/SmartChat.node.js",
+			"dist/nodes/SmartChatTrigger/SmartChatTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.5",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	}
+}
